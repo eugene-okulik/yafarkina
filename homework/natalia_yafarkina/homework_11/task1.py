@@ -27,15 +27,16 @@ class StudyBook(Book):
     def info_is_reserved(self):
         if self.is_reserved:
             print(f'Название: {self.book_title}, Автор: {self.author}, страниц: {self.number_pages},'
-          f' предмет: {self.subject}, класс: {self.degree_class}, зарезервирована')
+                  f' предмет: {self.subject}, класс: {self.degree_class}, зарезервирована')
         else:
             print(f'Название: {self.book_title}, Автор: {self.author}, страниц: {self.number_pages},'
-      f' предмет: {self.subject}, класс: {self.degree_class}')
+                  f' предмет: {self.subject}, класс: {self.degree_class}')
 
 
 def print_books(books_list):
     for book in books_list:
         book.info_is_reserved()
+
 
 books = [
     Book('Мастер и Маргарита', 'Михаил Булгаков', 480, '978-5-699-12014-7', False),
