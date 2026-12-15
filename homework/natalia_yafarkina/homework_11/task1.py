@@ -9,6 +9,12 @@ class Book:
         self.isbn = isbn
         self.is_reserved = is_reserved
 
+    def info_is_reserved(self):
+        if self.is_reserved:
+            print(f'Название: {self.book_title}, Автор: {self.author}, страниц: {self.number_pages}, зарезервирована')
+        else:
+            print(f'Название: {self.book_title}, Автор: {self.author}, страниц: {self.number_pages}')
+
 
 class StudyBook(Book):
     is_tasks = True
@@ -18,63 +24,36 @@ class StudyBook(Book):
         self.subject = subject
         self.degree_class = degree_class
 
+    def info_is_reserved(self):
+        if self.is_reserved:
+            print(f'Название: {self.book_title}, Автор: {self.author}, страниц: {self.number_pages},'
+          f' предмет: {self.subject}, класс: {self.degree_class}, зарезервирована')
+        else:
+            print(f'Название: {self.book_title}, Автор: {self.author}, страниц: {self.number_pages},'
+      f' предмет: {self.subject}, класс: {self.degree_class}')
 
-book_1 = Book('Мастер и Маргарита', 'Михаил Булгаков', 480, '978-5-699-12014-7', False)
-book_2 = Book('Преступление и наказание', 'Федор Достоевский', 608, '978-5-389-04917-8', False)
-book_3 = Book('Три товарища', 'Эрих Мария Ремарк', 480, '978-5-17-062836-0', False)
-book_4 = Book('Маленький принц', 'Антуан де Сент-Экзюпери', 112, '978-5-699-92305-2', False)
-book_5 = Book('Отцы и дети', 'Иван Тургенев', 288, '978-5-389-04479-1', False)
-book_1.is_reserved = True
-book_3.is_reserved = True
 
-if book_1.is_reserved:
-    print(f'Название: {book_1.book_title}, Автор: {book_1.author}, страниц: {book_1.number_pages}, зарезервирована')
-else:
-    print(f'Название: {book_1.book_title}, Автор: {book_1.author}, страниц: {book_1.number_pages}')
+def print_books(books_list):
+    for book in books_list:
+        book.info_is_reserved()
 
-if book_2.is_reserved:
-    print(f'Название: {book_2.book_title}, Автор: {book_2.author}, страниц: {book_2.number_pages}, зарезервирована')
-else:
-    print(f'Название: {book_2.book_title}, Автор: {book_2.author}, страниц: {book_2.number_pages}')
+books = [
+    Book('Мастер и Маргарита', 'Михаил Булгаков', 480, '978-5-699-12014-7', False),
+    Book('Преступление и наказание', 'Федор Достоевский', 608, '978-5-389-04917-8', False),
+    Book('Три товарища', 'Эрих Мария Ремарк', 480, '978-5-17-062836-0', False),
+    Book('Маленький принц', 'Антуан де Сент-Экзюпери', 112, '978-5-699-92305-2', False),
+    Book('Отцы и дети', 'Иван Тургенев', 288, '978-5-389-04479-1', False),
+]
+books[0].is_reserved = True
+books[2].is_reserved = True
 
-if book_3.is_reserved:
-    print(f'Название: {book_3.book_title}, Автор: {book_3.author}, страниц: {book_3.number_pages}, зарезервирована')
-else:
-    print(f'Название: {book_3.book_title}, Автор: {book_3.author}, страниц: {book_3.number_pages}')
+study_books = [
+    StudyBook('геометрия', 'Михаил Иванов', 250, '978-5-699-12014-1', False, 'геометрия', 7),
+    StudyBook('физика', 'Александр Перышкин', 250, '978-5-699-12014-2', False, 'физика', 7),
+    StudyBook('алгебра', 'Михаил Иванов', 250, '978-5-699-12014-3', False, 'алгебра', 7),
+]
+study_books[0].is_reserved = True
+study_books[2].is_reserved = True
 
-if book_4.is_reserved:
-    print(f'Название: {book_4.book_title}, Автор: {book_4.author}, страниц: {book_4.number_pages}, зарезервирована')
-else:
-    print(f'Название: {book_4.book_title}, Автор: {book_4.author}, страниц: {book_4.number_pages}')
-
-if book_5.is_reserved:
-    print(f'Название: {book_5.book_title}, Автор: {book_5.author}, страниц: {book_5.number_pages}, зарезервирована')
-else:
-    print(f'Название: {book_5.book_title}, Автор: {book_5.author}, страниц: {book_5.number_pages}')
-
-study_book_1 = StudyBook('геометрия', 'Михаил Иванов', 250, '978-5-699-12014-1', False, 'геометрия', 7)
-study_book_2 = StudyBook('физика', 'Александр Перышкин', 250, '978-5-699-12014-2', False, 'физика', 7)
-study_book_3 = StudyBook('алгебра', 'Михаил Иванов', 250, '978-5-699-12014-3', False, 'алгебра', 7)
-study_book_1.is_reserved = True
-study_book_3.is_reserved = True
-
-if study_book_1.is_reserved:
-    print(f'Название: {study_book_1.book_title}, Автор: {study_book_1.author}, страниц: {study_book_1.number_pages},'
-          f' предмет: {study_book_1.subject}, класс: {study_book_1.degree_class}, зарезервирована')
-else:
-    print(f'Название: {study_book_1.book_title}, Автор: {study_book_1.author}, страниц: {study_book_1.number_pages},'
-          f' предмет: {study_book_1.subject}, класс: {study_book_1.degree_class}')
-
-if study_book_2.is_reserved:
-    print(f'Название: {study_book_2.book_title}, Автор: {study_book_2.author}, страниц: {study_book_2.number_pages},'
-          f' предмет: {study_book_2.subject}, класс: {study_book_2.degree_class}, зарезервирована')
-else:
-    print(f'Название: {study_book_2.book_title}, Автор: {study_book_2.author}, страниц: {study_book_2.number_pages},'
-          f' предмет: {study_book_2.subject}, класс: {study_book_2.degree_class}')
-
-if study_book_3.is_reserved:
-    print(f'Название: {study_book_3.book_title}, Автор: {study_book_3.author}, страниц: {study_book_3.number_pages},'
-          f' предмет: {study_book_3.subject}, класс: {study_book_3.degree_class}, зарезервирована')
-else:
-    print(f'Название: {study_book_3.book_title}, Автор: {study_book_3.author}, страниц: {study_book_3.number_pages},'
-          f' предмет: {study_book_3.subject}, класс: {study_book_3.degree_class}')
+print_books(books)
+print_books(study_books)
