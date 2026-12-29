@@ -48,7 +48,7 @@ class Bouquet:
     def get_avg_vase_life(self):
         total_vase_life = sum(flower.vase_life for flower in self.flowers)
         count_flowers = len(self.flowers)
-        avg_vase_life = m.floor(total_vase_life/count_flowers)
+        avg_vase_life = m.floor(total_vase_life / count_flowers)
         return avg_vase_life
 
     def sorted_vase_life(self):
@@ -68,16 +68,16 @@ class Bouquet:
         return sorted_price
 
     def find_by_vase_life(self, target_vase_life):
-        matched_flowers_by_vase_life =[]
+        matched_flowers_by_vase_life = []
         for flower in self.flowers:
-           if flower.vase_life <= target_vase_life:
-               matched_flowers_by_vase_life.append(flower)
+            if flower.vase_life <= target_vase_life:
+                matched_flowers_by_vase_life.append(flower)
         return matched_flowers_by_vase_life
 
     def find_by_color(self, target_color):
-        matched_flowers_by_color =[]
+        matched_flowers_by_color = []
         for flower in self.flowers:
-            if flower.color ==  target_color:
+            if flower.color == target_color:
                 matched_flowers_by_color.append(flower)
         return matched_flowers_by_color
 
